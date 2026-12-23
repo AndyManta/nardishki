@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14251f">
+  <title>Нарды · длинная партия</title>
+  
+  <style>:root{color-scheme:dark;--bg:#14251f;--edge:#3b5144;--panel:#1d3329;--cream:#f7ebd6;--mute:#b6c5b3;--gold:#eac88d;--ink:#15251e;--amber:#f1c274;font:16px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#284335 0%,var(--bg) 66%) fixed;color:var(--cream);min-height:100dvh}button,input{font:inherit}button{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:disabled{cursor:default;opacity:.48}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}a{color:inherit}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(2.65rem,8vw,4.7rem);line-height:.97;letter-spacing:-.055em}h2{font-size:1.7rem}small{font-size:.82rem}.shell{max-width:610px;margin:auto;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}.mast{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);padding:0 0 12px}.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:Georgia,serif;font-size:1.45rem}.brand-note{font:700 .62rem system-ui;letter-spacing:.14em;color:var(--mute);padding-top:3px}.logo{display:flex;align-items:center;justify-content:center;gap:2px;width:32px;height:32px;border-radius:8px;border:1px solid #8d7955;color:var(--gold)}.logo i{width:8px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%)}.logo i+i{transform:rotate(180deg);opacity:.6}.icon{width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--panel);font:bold 1rem Georgia}.tag{font-size:.68rem;letter-spacing:.18em;font-weight:800;color:var(--gold);text-transform:uppercase}.hero{padding:26px 0 19px;text-align:center;display:grid;justify-items:center;gap:8px}.hero p:last-child{color:var(--mute);margin-top:4px;max-width:30ch;font-size:.94rem;line-height:1.45}.wait{padding:30px 0;text-align:center;color:var(--mute)}.lobby-board{max-width:440px;margin:auto}.actions{display:grid;gap:8px;margin:17px auto 0;max-width:440px}.btn{min-height:46px;border-radius:12px;padding:9px 13px;background:transparent;border:1px solid var(--edge);font-weight:700;font-size:.93rem;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn.primary{background:var(--gold);border-color:var(--gold);color:var(--ink)}.btn.ghost{background:#243c31}.btn.text{border-color:transparent;color:var(--mute)}.joinform{display:flex;gap:8px}.joinform input{min-width:0;width:100%;min-height:46px;border:1px solid var(--edge);border-radius:12px;background:#12241c;padding:0 12px;color:var(--cream)}.joinform .btn{white-space:nowrap}.helper{color:var(--mute);font-size:.8rem;line-height:1.35;text-align:center;margin:4px 0}.banner{border:1px solid var(--edge);background:var(--panel);border-radius:13px;padding:12px;margin-top:12px;text-align:center;line-height:1.4;color:var(--mute)}footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--edge);margin-top:18px;padding-top:11px;color:var(--mute);font-size:.58rem;font-weight:800;letter-spacing:.15em}footer b{color:var(--gold);margin-left:4px}.preview-label{color:var(--gold);margin:10px 0 0;text-align:center;font-size:.75rem}.lobby-board .tray{background:#283d34}
+.board{container-type:inline-size;position:relative;padding:4px;border:1px solid #8e5c40;border-radius:14px;background:linear-gradient(120deg,#8d563d,#482c22 51%,#80513c);box-shadow:0 8px 18px #08120e77,inset 0 0 0 2px #d9a87932;overflow:hidden}.board-core{border-radius:9px;position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) clamp(6px,2.3vw,13px) repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,1fr);height:clamp(222px,68vw,360px);background:repeating-linear-gradient(96deg,#ccad811c 0 1px,transparent 2px 5px),radial-gradient(ellipse at center,#f4d5a9,#c99e70);isolation:isolate}.lobby-board .board-core{height:clamp(146px,44vw,209px)}.rail{grid-column:7;grid-row:1/3;background:linear-gradient(90deg,#573525,#a16c4a 48%,#583526);z-index:1;box-shadow:0 0 4px #3d211766}.point{position:relative;min-width:0;min-height:0;background:transparent;border:0;padding:0;display:flex;justify-content:center;align-items:flex-start;user-select:none}.point:disabled{opacity:1}.point.lower{align-items:flex-end}.point::before{position:absolute;content:'';width:100%;height:83%;top:0;background:linear-gradient(180deg,#a16748,#bb885c);clip-path:polygon(0 0,100% 0,50% 100%);z-index:-1}.point.alt::before{background:linear-gradient(180deg,#4b6b56,#60806a)}.point.lower::before{top:auto;bottom:0;transform:rotate(180deg)}.nums{position:absolute;left:0;right:0;bottom:.18em;color:#472e24;font-size:clamp(.51rem,2.2cqw,.66rem);font-weight:800;text-align:center;line-height:1}.lower .nums{bottom:auto;top:.18em}.stack{position:absolute;top:2%;width:92%;display:flex;flex-direction:column;align-items:center}.lower .stack{top:auto;bottom:2%;flex-direction:column-reverse}.piece,.token{aspect-ratio:1;border-radius:50%;border:1px solid #b18c60;background:radial-gradient(circle at 35% 28%,#fff4dc 0%,#e8c99f 68%,#be9463);box-shadow:inset 0 0 0 2px #6b432733,0 2px 2px #25170fb3;display:grid;place-items:center;color:#2e241b;font-size:clamp(.54rem,2.7cqw,.82rem);font-weight:850}.piece{width:100%;max-width:36px;height:auto}.piece+.piece{margin-top:-21%}.lower .piece+.piece{margin-top:0;margin-bottom:-21%}.black{border-color:#33231d;background:radial-gradient(circle at 35% 26%,#886750,#4a352c 62%,#281a15);box-shadow:inset 0 0 0 2px #f5bc7340,0 2px 2px #25170fb3;color:#fff3da}.point.from{cursor:pointer}.point.from .piece:last-child{outline:2px solid #fff2c7;outline-offset:-2px}.point.selected{background:#fff7bb73;box-shadow:inset 0 0 0 2px #fff4c0;z-index:2}.point.target{background:#edf4a147;box-shadow:inset 0 0 0 2px #f8f3c3;z-index:2}.point.target::after{content:'';position:absolute;width:45%;aspect-ratio:1;top:56%;border-radius:50%;background:#243e31;border:2px solid #f6e5ad}.point.target.lower::after{top:auto;bottom:56%}.point.last:not(.selected):not(.target){box-shadow:inset 0 0 0 1px #f8f3c398}.point:focus-visible{z-index:4;outline-offset:-3px;outline-color:#fff4c0}.status-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 0;color:var(--mute);font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.status-row b{color:var(--gold)}.player{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:6px 1px;min-height:46px}.token{width:24px}.player .name{display:block;font-weight:750;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player .role{display:block;font-size:.71rem;color:var(--mute)}.out{color:var(--mute);font-size:.72rem;font-weight:700}.out strong{color:var(--cream)}.controls{background:var(--panel);border:1px solid var(--edge);border-radius:14px;margin-top:8px;padding:12px;display:grid;gap:10px}.controls-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.controls-title{font-size:1.02rem;font-weight:800}.controls p{color:var(--mute);font-size:.8rem;line-height:1.3;margin-top:4px}.dice{display:flex;flex-wrap:wrap;gap:4px;flex:none}.die{width:29px;height:29px;background:#f2d9b0;color:#37251c;border:1px solid #fae3bb;border-radius:7px;display:grid;place-items:center;box-shadow:0 2px #0d1913;font-weight:850;font-size:.97rem}.die.used{opacity:.37}.game-actions{display:flex;justify-content:center;gap:8px}.game-actions .btn{flex:1}.game-below{display:flex;justify-content:space-between;align-items:center;gap:8px}.game-below button{font-size:.78rem;min-height:40px}.toast{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92%;text-align:center;padding:11px 15px;border-radius:12px;background:#f1ddba;color:var(--ink);box-shadow:0 4px 18px #0006;z-index:10;font-weight:700;font-size:.88rem}dialog{width:min(92vw,456px);max-height:88dvh;border:1px solid var(--edge);border-radius:17px;background:#20372d;color:var(--cream);padding:20px}dialog::backdrop{background:#091610bd}dialog p,dialog li{color:var(--mute);line-height:1.45;font-size:.93rem}dialog p{margin:.65em 0}dialog ul{padding-left:20px}dialog li+li{margin-top:.45em}dialog .btn{margin-top:10px}.room-code{display:inline-block;overflow-wrap:anywhere;max-width:100%;font-family:monospace;color:var(--gold);letter-spacing:.05em}.winner .controls-title{color:var(--gold)}.waiting .hero{padding:20px 0 14px}.waiting h1{font-size:clamp(2.06rem,7vw,3.5rem)}.linkfield{display:block;width:100%;margin:9px 0 0;padding:9px;border:1px solid var(--edge);border-radius:8px;background:#15251e;color:var(--cream)}@media(min-width:470px){.board{padding:7px}.player{min-height:51px}.shell{padding-left:18px;padding-right:18px}}@media(max-width:345px){.brand-note{display:none}.die{width:24px;height:24px}.game-below .btn{padding-inline:4px}}
+</style>
+  <style>.header-actions { display: flex; gap: 8px; }
+.settings-list { display: grid; gap: 12px; margin: 16px 0; }
+.settings-list label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.settings-list input { width: 20px; height: 20px; accent-color: var(--gold); }
+.settings-list input[type="range"] { width: 100%; }
+.settings-list .volume-label { justify-content: space-between; }
+.drag-enabled .point.from { touch-action: none; cursor: grab; }
+.drag-source .stack .piece:last-child { visibility: hidden; }
+.is-dragging .point.selected, .is-dragging .point.target:not(.drag-target):not(.drag-over) {
+  box-shadow: none;
+  background: transparent;
+}
+.is-dragging .point.target:not(.drag-target):not(.drag-over)::after { display: none; }
+.point.drag-target, .point.drag-over {
+  box-shadow: inset 0 0 0 2px #f4e3a8a6;
+  background: #eaf5a83b;
+}
+.point.drag-over { background: #e5f5a585; box-shadow: inset 0 0 0 3px #fff3bb; z-index: 3; }
+.piece.drag-ghost {
+  position: fixed;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  z-index: 100;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 2px #6b432733, 0 8px 14px #20150e88;
+}
+.drag-off-zone {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 14px 22px;
+  border: 2px dashed var(--gold);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--cream);
+  font-weight: 700;
+}
+.drag-off-zone.drag-over { background: #42604c; }
+@media (prefers-reduced-motion: reduce) {
+  .piece.drag-ghost { box-shadow: none; }
+}
+</style>
+  
+</head>
+<body>
+  <main class="shell">
+    <header class="mast">
+      <a href="#" id="home" class="brand" aria-label="Нарды — главное меню"><span class="logo" aria-hidden="true"><i></i><i></i></span>Нарды<span class="brand-note"> / ДЛИННЫЕ</span></a>
+      <div class="header-actions">
+        <button class="icon" id="settings" type="button" aria-label="Настройки">⚙</button>
+        <button class="icon" id="rules" type="button" aria-label="Правила игры">?</button>
+      </div>
+    </header>
+    <div class="preview-label" id="previewLabel" hidden>Локальный предпросмотр · <span id="previewName"></span> <button id="switchPlayer" class="btn ghost" type="button">Сменить игрока</button></div>
+    <div id="app" aria-live="off"><p class="wait">Открываем игру…</p></div>
+    <footer><span>ДЛИННЫЕ НАРДЫ</span><span>ДЛЯ ДВОИХ <b>◆</b></span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="dialog"><div id="dialogContent"></div></dialog>
+<script type="module">
+const mod = x => (x + 24) % 24;
+const head = p => p * 12;
+const progress = (point, p) => mod(point - head(p));
+const sign = p => p ? -1 : 1;
+
+function start(roll) {
+  let a, b;
+  do { a=roll(); b=roll(); } while (a===b);
+  const board=Array(24).fill(0);
+  board[0]=15; board[12]=-15;
+  const turn=+(b>a);
+  return {board, off:[0,0], turn, starter:turn, opening:[a,b], shown:[a,b], dice:[a,b], limit:1,
+    usedHead:0, turns:[0,0], phase:'move', winner:null, passed:null, last:null};
+}
+
+// A solid run of six cannot have the entire opposing army behind it on its route.
+function blocked(board, p, opponentOff, to) {
+  if (opponentOff) return false;
+  const ours=sign(p), other=1-p;
+  let furthest=-1;
+  for (let i=0;i<24;i++) if (board[i]*ours<0) furthest=Math.max(furthest,progress(i,other));
+  const at=progress(to,other);
+  for (let i=Math.max(furthest+1,at-5);i<=Math.min(18,at);i++) {
+    let n=0;
+    while (n<6 && board[mod(head(other)+i+n)]*ours>0) n++;
+    if (n===6) return true;
+  }
+  return false;
+}
+
+function candidates(g) {
+  const p=g.turn, s=sign(p), h=head(p);
+  let max=-1;
+  for (let i=0;i<24;i++) if (g.board[i]*s>0) max=Math.max(max,24-progress(i,p));
+  const out=[];
+  for (const die of new Set(g.dice)) for (let from=0;from<24;from++) {
+    if (g.board[from]*s<=0 || (from===h && g.usedHead>=g.limit)) continue;
+    const left=24-progress(from,p);
+    const to=die>=left?-1:mod(from+die);
+    if (to<0 ? max>6 || (die>left && left!==max) : g.board[to]*s<0) continue;
+    if (to>=0 && !g.board[to] && !g.off[1-p]) {
+      const b=g.board.slice(); b[from]-=s; b[to]+=s;
+      if (blocked(b,p,g.off[1-p],to)) continue;
+    }
+    out.push({from,to,die});
+  }
+  return out;
+}
+
+function apply(g,m) {
+  const board=g.board.slice(), off=g.off.slice(), dice=g.dice.slice(), s=sign(g.turn);
+  board[m.from]-=s;
+  if (m.to<0) off[g.turn]++; else board[m.to]+=s;
+  dice.splice(dice.indexOf(m.die),1);
+  return {...g,board,off,dice,usedHead:g.usedHead+(m.from===head(g.turn)?1:0)};
+}
+
+function legal(g) {
+  if (!g || g.phase!=='move' || !g.dice.length) return [];
+  const memo=new Map();
+  function depth(x) {
+    if (!x.dice.length) return 0;
+    const key=x.board.join(',')+';'+x.dice.join('')+';'+x.usedHead;
+    if (memo.has(key)) return memo.get(key);
+    let best=0;
+    for (const m of candidates(x)) {
+      best=Math.max(best,1+depth(apply(x,m)));
+      if (best===x.dice.length) break;
+    }
+    memo.set(key,best);
+    return best;
+  }
+  let best=0, moves=[];
+  for (const m of candidates(g)) {
+    const n=1+depth(apply(g,m));
+    if (n>best) { best=n; moves=[]; }
+    if (n===best) moves.push(m);
+  }
+  if (best===1 && moves.length) {
+    const die=Math.max(...moves.map(m=>m.die));
+    moves=moves.filter(m=>m.die===die);
+  }
+  return moves;
+}
+
+function rollDice(g,roll) {
+  if (g.phase!=='roll') return null;
+  const a=roll(), b=roll();
+  const x={...g,shown:[a,b],dice:a===b?[a,a,a,a]:[a,b],usedHead:0,
+    limit:g.turn!==g.starter && !g.turns[g.turn] && a===b && [3,4,6].includes(a)?2:1,
+    phase:'move',passed:null,last:null};
+  return legal(x).length ? x : {...x,phase:'confirm',passed:g.turn};
+}
+
+function move(g,{from,to,die}) {
+  const m=legal(g).find(x=>x.from===from && x.to===to && x.die===die);
+  if (!m) return null;
+  const x={...apply(g,m),last:{...m,player:g.turn}};
+  if (x.off[g.turn]===15) return {...x,phase:'won',winner:g.turn};
+  return legal(x).length ? x : {...x,phase:'confirm'};
+}
+
+function finish(g) {
+  if (g.phase!=='confirm') return null;
+  const turns=g.turns.slice(); turns[g.turn]++;
+  return {...g,turns,turn:1-g.turn,dice:[],phase:'roll'};
+}
+
+const abc='23456789abcdefghjkmnpqrstuvwxyz';
+const roomPattern=/^[23456789abcdefghjkmnpqrstuvwxyz]{14}$/;
+const day=86400*1000;
+
+function makeGameApi(store, {rand=Math.random, now=Date.now}={}) {
+  const uniform = n => {
+    if (typeof globalThis.crypto?.getRandomValues==='function' && rand===Math.random) {
+      const b=new Uint32Array(1), max=2**32-(2**32%n);
+      do { globalThis.crypto.getRandomValues(b); } while (b[0]>=max);
+      return b[0]%n;
+    }
+    return Math.floor(rand()*n);
+  };
+  const roll=()=>1+uniform(6);
+  const view=(r,seat,since)=>r.rev===since ? {same:true, id:r.id, rev:r.rev} : {
+    id:r.id, rev:r.rev, seat, names:r.players.map(p=>p.name), game:r.game,
+    legal:r.game?.turn===seat ? legal(r.game):[], rematch:r.rematch,
+    round:r.round, score:r.score,
+  };
+  const bad=(error,message)=>({error,message});
+  return async (input,user)=> {
+    if (!user?.id) return bad('AUTH','Открой игру внутри Telegram.');
+    const name=[user.first_name,user.last_name].filter(Boolean).join(' ').replace(/\s+/g,' ').trim().slice(0,48)||'Игрок';
+    const self={id:String(user.id),name};
+    const {action, id, rev}=input||{};
+    if (action==='create') {
+      if (store.recent && await store.recent(self.id,now()-60_000)>=5) return bad('LIMIT','Слишком много новых столов. Попробуй через минуту.');
+      for (let i=0;i<5;i++) {
+        const code=Array.from({length:14},()=>abc[uniform(abc.length)]).join('');
+        const r={id:code, rev:0, updated:now(),players:[self],game:null,round:1,score:[0,0],rematch:[false,false]};
+        if (await store.insert(r)) return view(r,0);
+      }
+      return bad('BUSY','Не удалось создать стол. Попробуй ещё раз.');
+    }
+    if (typeof id!=='string'||!roomPattern.test(id)) return bad('CODE','Проверь код стола.');
+    for (let retry=0;retry<3;retry++) {
+      const r=await store.get(id);
+      if (!r || now()-r.updated>30*day) return bad('MISSING','Стол не найден или срок приглашения истёк.');
+      let seat=r.players.findIndex(p=>p.id===self.id);
+      if (action==='state') return seat<0?bad('JOIN','Сначала войди за стол.'):view(r,seat,rev);
+      let game=r.game, players=r.players, rematch=r.rematch.slice(), score=r.score.slice(), round=r.round;
+      if (action==='join') {
+        if (seat>=0) return view(r,seat);
+        if (players.length===2) return bad('FULL','За этим столом уже два игрока.');
+        seat=1; players=[players[0],self]; game=start(roll);
+      } else {
+        if (seat<0) return bad('JOIN','Сначала войди за стол.');
+        if (rev!==r.rev) return view(r,seat);
+        if (!game) return bad('WAIT','Подожди, пока друг присоединится.');
+        if (action==='rematch' && game.phase==='won') {
+          if (rematch[seat]) return view(r,seat);
+          rematch[seat]=true;
+          if (rematch.every(Boolean)) {game=start(roll); round++; rematch=[false,false];}
+        } else if (action==='resign' && game.phase!=='won') {
+          game={...game,phase:'won',winner:1-seat,resigned:seat}; score[1-seat]++;
+        } else {
+          if (game.turn!==seat) return bad('TURN','Сейчас ход соперника.');
+          if (action==='move') game=move(game,input);
+          else if (action==='roll') game=rollDice(game,roll);
+          else if (action==='finish') game=finish(game);
+          else return bad('ACTION','Неизвестное действие.');
+          if (!game) return bad('MOVE','Сейчас так сходить нельзя.');
+          if (game.phase==='won' && r.game.phase!=='won') score[game.winner]++;
+        }
+      }
+      const next={...r,game,players,rematch,score,round,rev:r.rev+1,updated:now()};
+      if (await store.update(next,r.rev)) return view(next,seat);
+    }
+    return bad('BUSY','Стол обновляется. Попробуй ещё раз.');
+  };
+}
+
+// Короткие звуки дерева и костей, синтезируемые на устройстве.
+const defaults={enabled:true,volume:0.55};
+function readPrefs(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('nardi-sound')||'{}');
+    return {enabled:typeof saved.enabled==='boolean'?saved.enabled:true,
+      volume:Number.isFinite(saved.volume)?Math.max(0,Math.min(1,saved.volume)):defaults.volume};
+  }catch{return {...defaults};}
+}
+const soundPrefs=readPrefs();
+let context=null, master=null, noise=null;
+
+function saveSoundPrefs(){
+  try{localStorage.setItem('nardi-sound',JSON.stringify(soundPrefs));}catch{}
+  if(master&&context)master.gain.setTargetAtTime(soundPrefs.enabled?soundPrefs.volume:0,context.currentTime,.025);
+}
+
+function setup(){
+  if(context)return context;
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)return null;
+  context=new Audio();
+  master=context.createGain();
+  master.gain.value=soundPrefs.enabled?soundPrefs.volume:0;
+  const compressor=context.createDynamicsCompressor();
+  compressor.threshold.value=-16;compressor.knee.value=18;
+  compressor.ratio.value=3;compressor.attack.value=.004;compressor.release.value=.15;
+  master.connect(compressor);compressor.connect(context.destination);
+  noise=context.createBuffer(1,Math.ceil(context.sampleRate*.16),context.sampleRate);
+  const samples=noise.getChannelData(0);
+  let seed=7139;
+  for(let i=0;i<samples.length;i++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    samples[i]=(seed/2147483648-1);
+  }
+  return context;
+}
+
+// Мобильные браузеры разрешают звук после первого касания или нажатия.
+function unlockSound(){
+  if(!soundPrefs.enabled)return;
+  try{
+    const ctx=setup();
+    if(ctx?.state==='suspended')void ctx.resume().catch(()=>{});
+  }catch{}
+}
+
+function wood(at,{pitch=1,level=.22,body=1,pan=0}={}){
+  const ctx=context;
+  const output=ctx.createGain();
+  let destination=master;
+  if(ctx.createStereoPanner){
+    const p=ctx.createStereoPanner();p.pan.value=pan;p.connect(master);destination=p;
+  }
+  output.gain.setValueAtTime(1,at);output.connect(destination);
+  // Затухающие резонансы дают дереву плотный, короткий отклик.
+  for(const [hz,amp,decay] of [[420,.55,.045],[790,.27,.030],[1370,.14,.018],[2190,.065,.012]]){
+    const osc=ctx.createOscillator(), gain=ctx.createGain();
+    osc.type='sine';osc.frequency.value=hz*pitch;
+    gain.gain.setValueAtTime(.0001,at);
+    gain.gain.exponentialRampToValueAtTime(Math.max(.0002,level*amp*body),at+.0015);
+    gain.gain.exponentialRampToValueAtTime(.0001,at+decay*body);
+    osc.connect(gain);gain.connect(output);osc.start(at);osc.stop(at+decay*body+.01);
+    osc.onended=()=>{osc.disconnect();gain.disconnect();};
+  }
+  const src=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), grit=ctx.createGain();
+  src.buffer=noise;filter.type='bandpass';filter.frequency.value=1800*pitch;filter.Q.value=.8;
+  grit.gain.setValueAtTime(Math.max(.0002,level*.24),at);
+  grit.gain.exponentialRampToValueAtTime(.0001,at+.013);
+  src.connect(filter);filter.connect(grit);grit.connect(output);
+  src.start(at);src.stop(at+.018);
+  src.onended=()=>{src.disconnect();filter.disconnect();grit.disconnect();};
+  setTimeout(()=>{output.disconnect();if(destination!==master)destination.disconnect();},Math.ceil((at-ctx.currentTime+.18)*1000));
+}
+
+function play(kind){
+  if(!context||context.state!=='running'||!soundPrefs.enabled||soundPrefs.volume===0)return;
+  const t=context.currentTime+.008;
+  const variation=()=>.96+Math.random()*.08;
+  if(kind==='pick')wood(t,{pitch:1.16*variation(),level:.10,body:.7});
+  if(kind==='place'){
+    wood(t,{pitch:variation(),level:.30,body:1.15});
+    wood(t+.024,{pitch:1.38,level:.07,body:.55,pan:.15});
+  }
+  if(kind==='return')wood(t,{pitch:.85,level:.09,body:.75});
+  if(kind==='dice'){
+    const hits=[0,.036,.073,.117,.164,.221,.284,.345];
+    hits.forEach((offset,i)=>wood(t+offset,{
+      pitch:(1.34+(i%3)*.10)*variation(),level:.14+(i===6 ? .06 : 0),
+      body:.68,pan:i%2?-.25:.25,
+    }));
+    wood(t+.41,{pitch:1.13,level:.22,body:.85});
+  }
+  if(kind==='win'||kind==='end'){
+    const notes=kind==='win'?[1,1.26,1.5]:[1.18,1];
+    notes.forEach((p,i)=>wood(t+i*.105,{pitch:p,level:.17,body:1.5,pan:(i-1)*.12}));
+  }
+}
+
+function boardSound(kind){
+  try{
+    if(!soundPrefs.enabled||!context)return;
+    if(context.state==='running')play(kind);
+    else if(context.state==='suspended')void context.resume().then(()=>play(kind)).catch(()=>{});
+  }catch{}
+}
+
+function previewSound(){
+  unlockSound();
+  if(!context)return;
+  const ready=context.state==='running'?Promise.resolve():context.resume();
+  void ready.then(()=>{
+    play('dice');
+    setTimeout(()=>play('place'),550);
+  }).catch(()=>{});
+}
+
+
+const localKey='nardi-offline-rooms-v1';
+let rows;
+try { rows=new Map(JSON.parse(localStorage.getItem(localKey)||'[]')); }
+catch { rows=new Map(); }
+function persist(){try{localStorage.setItem(localKey,JSON.stringify([...rows]));}catch{}}
+const localApi=makeGameApi({
+  get:id=>rows.get(id)??null,
+  insert:r=>{if(rows.has(r.id))return false;rows.set(r.id,r);persist();return true;},
+  update:(r,rev)=>{if(rows.get(r.id)?.rev!==rev)return false;rows.set(r.id,r);persist();return true;},
+});
+
+const botUsername = '', standalone = false;
+
+const $=id=>document.getElementById(id), tg=window.Telegram?.WebApp, params=new URLSearchParams(location.search);
+const demo=true;
+let demoPlayer='1';
+let room=null, active=false, pick=null, busy=false, timer, tToast, failures=0;
+const pattern=/^[23456789abcdefghjkmnpqrstuvwxyz]{14}$/;
+const storage={get:()=>{try{return localStorage.getItem('nardy-room-'+(demo?demoPlayer:'tg:'+tg?.initDataUnsafe?.user?.id))}catch{return null}},set:v=>{try{localStorage.setItem('nardy-room-'+(demo?demoPlayer:'tg:'+tg?.initDataUnsafe?.user?.id),v)}catch{}}};
+const escape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const press=(action,label,kind='ghost',extra='')=>`<button type="button" class="btn ${kind}" data-action="${action}" ${extra}>${label}</button>`;
+const toast=text=>{clearTimeout(tToast);$('toast').textContent=text;$('toast').hidden=false;tToast=setTimeout(()=>$('toast').hidden=true,3300);};
+const openDialog=(html)=>{$('dialogContent').innerHTML=html;if(!$('dialog').open)$('dialog').showModal();};
+const errorText=e=>e?.message||'Нет связи с игрой. Попробуй ещё раз.';
+function api(action, extra={}) {
+  const input={action,...extra};
+  return localApi(input, {id:Number(demoPlayer),first_name:'Игрок '+demoPlayer}).then(data=>{
+    if(data.error) throw new Error(data.message);
+    return data;
+  });
+  if(standalone&&tg?.initData) return fetch('/api/table',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,initData:tg.initData}),signal:AbortSignal.timeout(10000)})
+    .then(async res=>{const data=await res.json();if(!res.ok||data.error)throw new Error(data.message||'Нет связи с игрой.');return data});
+  if(!tg?.initData || !tg?.Serverless?.call) return Promise.reject(new Error('Открой игру по ссылке внутри Telegram.'));
+  return new Promise((resolve,reject)=>{
+    const deadline=setTimeout(()=>reject(new Error('Нет ответа от сервера. Попробуй ещё раз.')),10000);
+    tg.Serverless.call('table',input,(e,res)=>{clearTimeout(deadline);if(e)reject(new Error(e.type==='ENDPOINT_ERROR'?e.message:'Нет связи с игрой. Открой Mini App заново или попробуй ещё раз.'));else resolve(res);});
+  });
+}
+
+function pointHTML(board,p,pos,row,col,demoBoard,legal,last) {
+  const n=board[pos]||0, number=24-((pos-p*12+24)%24);
+  const can=legal.some(m=>m.from===pos), target=pick!==null&&legal.some(m=>m.from===pick&&m.to===pos);
+  const cl=['point',row===2?'lower':'upper',(row+col)%2?'alt':'',can?'from':'',pos===pick?'selected':'',target?'target':'',last&&[last.from,last.to].includes(pos)?'last':''].join(' ');
+  const count=Math.abs(n), pieces=Array.from({length:Math.min(3,count)},(_,idx)=>`<span class="piece ${n<0?'black':''}">${idx===2&&count>3?count:''}</span>`).join('');
+  const html=`<span class="stack" aria-hidden="true">${pieces}</span><span class="nums" aria-hidden="true">${number}</span>`;
+  return demoBoard?`<span class="${cl}" style="grid-area:${row}/${col}">${html}</span>`:`<button type="button" class="${cl}" data-point="${pos}" aria-label="Пункт ${number}${n?`, ${count} ${n>0?'светлых':'тёмных'}`:''}${target?', доступная цель':''}" ${!can&&!target?'disabled':''} style="grid-area:${row}/${col}">${html}</button>`;
+}
+function boardHTML(board, seat=0, illustrative=false, legal=[],last=null) {
+  const p=seat, top=[...Array(12)].map((_,i)=>(23-i+p*12)%24), bottom=[...Array(12)].map((_,i)=>(i+p*12)%24);
+  const col=i=>i+1+(i>=6);
+  return `<div class="board"><div class="board-core" ${illustrative?'aria-hidden="true"':'role="group" aria-label="Игровая доска"'}><span class="rail" aria-hidden="true"></span>${top.map((x,i)=>pointHTML(board,p,x,1,col(i),illustrative,legal,last)).join('')}${bottom.map((x,i)=>pointHTML(board,p,x,2,col(i),illustrative,legal,last)).join('')}</div></div>`;
+}
+// Both players follow the same loop. Rotate by 180 degrees for the second seat.
+function displayBoard(board,seat,illustrative=false,legal=[],last=null){return boardHTML(board,seat,illustrative,legal,last);}
+const example=Array(24).fill(0);
+for(const [i,n] of [[0,6],[3,2],[8,2],[19,2],[21,3],[12,-6],[15,-3],[17,-2],[11,-2],[6,-2]])example[i]=n;
+function lobby() {
+  const playable=demo||Boolean(tg?.initData&&(standalone||tg?.Serverless?.call)), last=storage.get();
+  return `<section class="hero"><p class="tag">Игра с друзьями</p><h1>Длинная<br>партия</h1><p>Два игрока, 30 шашек и одна доска. Создай стол и отправь другу приглашение.</p></section><div class="lobby-board">${displayBoard(example,0,true)}</div>${playable?`<div class="actions">${press('create','＋ Создать стол','primary')}${last&&pattern.test(last)?press('resume','Вернуться за свой стол'):''}<form id="joinForm" class="joinform"><input id="joinInput" aria-label="Код или ссылка стола" placeholder="Код или ссылка стола" autocomplete="off" spellcheck="false"><button type="submit" class="btn ghost">Войти</button></form></div>`:'<p class="banner">Игру нужно открыть внутри Telegram.</p>'}`;
+}
+function invitation() {
+  return `<section class="waiting"><div class="hero"><p class="tag">Приватный стол</p><h1>Ждём друга</h1><p>Поделись приглашением. Партия начнётся, как только друг присоединится.</p></div><div class="lobby-board">${displayBoard(example,0,true)}</div><div class="actions">${press('invite','↗ Пригласить друга','primary')}${press('copy','Скопировать код')}<p class="helper">Код стола: <span class="room-code">${room.id}</span></p></div></section>`;
+}
+function playerHTML(player) {
+  const me=player===room.seat;
+  return `<div class="player"><span aria-hidden="true" class="token ${player?'black':''}"></span><div><span class="name">${escape(room.names[player])}</span><span class="role">${me?'Ты':'Соперник'} · ${player?'тёмные':'светлые'}</span></div><span class="out">Снято <strong>${room.game.off[player]}/15</strong></span></div>`;
+}
+function diceHTML(g) {
+  if(!g.shown?.length) return '';
+  const shown=g.shown[0]===g.shown[1]?Array(4).fill(g.shown[0]):g.shown,left=g.dice.slice();
+  return `<div class="dice" aria-label="На костях: ${g.shown.join(' и ')}">${shown.map(v=>{const i=left.indexOf(v);if(i>=0)left.splice(i,1);return `<span class="die ${i<0?'used':''}">${v}</span>`;}).join('')}</div>`;
+}
+function gameHTML() {
+  const g=room.game,me=room.seat,mine=me===g.turn,won=g.phase==='won',off=room.legal.filter(m=>m.from===pick&&m.to<0);
+  let title, help, buttons='';
+  if(won) {title=g.winner===me?'Ты выиграл!':'Победил соперник';help=g.resigned!==undefined?'Партия завершена сдачей.':'Все шашки победителя сняты с доски.';buttons=press('rematch',room.rematch[me]?'Ждём согласия друга':room.rematch[1-me]?'Принять реванш':'Предложить реванш','primary',room.rematch[me]?'disabled':'');}
+  else if(!mine){title='Ход соперника';help='Доска обновится после его действий.';}
+  else if(g.phase==='roll'){title='Твой ход';help='Брось кости, чтобы начать.';buttons=press('roll','⚄ Бросить кости','primary');}
+  else if(g.phase==='confirm'){title=g.passed===me?'Нет доступных ходов':'Ход сделан';help='Передай ход сопернику.';buttons=press('finish','Передать ход','primary');}
+  else {title='Твой ход';help=pick===null?'Выбери подсвеченную шашку.':'Выбери подсвеченный пункт или сними шашку с доски.';buttons=off.map(m=>press('off','Снять шашку · '+m.die,'primary',`data-die="${m.die}"`)).join('');}
+  return `<section><div class="status-row"><b>Партия ${room.round}</b><span>Счёт ${room.score[me]} : ${room.score[1-me]}</span></div>${playerHTML(1-me)}${displayBoard(g.board,me,false,room.legal,g.last)}${playerHTML(me)}<div class="controls ${won?'winner':''}"><div class="controls-top"><div><div class="controls-title">${title}</div><p>${help}</p></div>${g.phase==='roll'||won?'':diceHTML(g)}</div>${buttons?`<div class="game-actions">${buttons}</div>`:''}</div><div class="game-below">${press('invite','Приглашение','text')}${won?'':press('resignAsk','Сдаться','text')}</div></section>`;
+}
+function render(){cancelDrag();$('app').innerHTML=active&&room?(room.game?gameHTML():invitation()):lobby();}
+function receive(data){
+  if(!data||data.same||!active)return;
+  if(room?.id===data.id&&data.rev<room.rev)return;
+  if(room?.id!==data.id||room?.rev!==data.rev){
+    const before=room?.id===data.id?room.game:null, after=data.game;
+    if(after){
+      if(after.phase==='won'&&before?.phase!=='won')boardSound(after.winner===data.seat?'win':'end');
+      else if(before&&JSON.stringify(before.board)!==JSON.stringify(after.board))boardSound('place');
+      else if((!before||before.phase==='roll')&&after.shown?.length)boardSound('dice');
+    }
+    room=data;pick=null;storage.set(room.id);render();
+  }
+}
+function schedule() {}
+async function perform(action, extra={}){
+  if(busy)return;
+  busy=true;clearTimeout(timer);
+  try{
+    const data=await api(action, {id:room?.id,rev:room?.rev,...extra});
+    if(action==='create'||action==='join')active=true;
+    failures=0;receive(data);
+    try{tg?.HapticFeedback?.selectionChanged();}catch{}
+  }catch(e){toast(errorText(e));}
+  finally{busy=false;schedule();}
+}
+function codeOf(value){
+  const text=String(value||'').trim(); if(pattern.test(text))return text;
+  try{const u=new URL(text);return [u.searchParams.get('startapp'),u.searchParams.get('room')].find(x=>pattern.test(x??''))||'';}catch{return '';}
+}
+async function copy(value,label){
+  try{await navigator.clipboard.writeText(value);toast(label);}
+  catch{openDialog(`<h2>Скопируй вручную</h2><input class="linkfield" aria-label="Текст для копирования" readonly value="${escape(value)}">${press('close','Готово','primary')}`);$('dialogContent').querySelector('input').select();}
+}
+function share(){ void switchPlayer(); }
+function sendMove(m){void perform('move',m);}
+
+// Настройки действуют на текущем устройстве.
+const gesturePrefs=(()=>{
+  const defaults={drag:true,highlight:true};
+  try{return {...defaults,...JSON.parse(localStorage.getItem('nardi-gestures')||'{}')};}
+  catch{return defaults;}
+})();
+function saveGesturePrefs(){
+  try{localStorage.setItem('nardi-gestures',JSON.stringify(gesturePrefs));}catch{}
+  document.body.classList.toggle('drag-enabled',gesturePrefs.drag);
+}
+document.body.classList.toggle('drag-enabled',gesturePrefs.drag);
+document.addEventListener('pointerdown',unlockSound,{capture:true,passive:true});
+document.addEventListener('keydown',unlockSound,{capture:true});
+$('settings').onclick=()=>{
+  openDialog(`<h2>Настройки</h2><div class="settings-list">
+    <label><input type="checkbox" id="dragPref" ${gesturePrefs.drag?'checked':''}> Перетаскивание шашек</label>
+    <label><input type="checkbox" id="highlightPref" ${gesturePrefs.highlight?'checked':''}> Подсветка целей при перетаскивании</label>
+    <p>Нажатия на шашку и пункт доступны всегда.</p>
+    <label><input type="checkbox" id="soundPref" ${soundPrefs.enabled?'checked':''}> Звуки игры</label>
+    <label class="volume-label" for="volumePref">Громкость <span id="volumeValue">${Math.round(soundPrefs.volume*100)}%</span></label>
+    <input type="range" id="volumePref" min="0" max="100" value="${Math.round(soundPrefs.volume*100)}">
+    <button type="button" class="btn ghost" id="soundPreview" ${soundPrefs.enabled?'':'disabled'}>Прослушать</button>
+    </div>${press('close','Готово','primary')}`);
+  $('dragPref').onchange=e=>{gesturePrefs.drag=e.target.checked;saveGesturePrefs();};
+  $('highlightPref').onchange=e=>{gesturePrefs.highlight=e.target.checked;saveGesturePrefs();};
+  $('soundPref').onchange=e=>{
+    soundPrefs.enabled=e.target.checked;saveSoundPrefs();
+    $('soundPreview').disabled=!soundPrefs.enabled;
+    if(soundPrefs.enabled){unlockSound();boardSound('pick');}
+  };
+  $('volumePref').oninput=e=>{
+    soundPrefs.volume=Number(e.target.value)/100;
+    $('volumeValue').textContent=Math.round(soundPrefs.volume*100)+'%';saveSoundPrefs();
+  };
+  $('soundPreview').onclick=previewSound;
+};
+
+let drag=null, suppressClick=false;
+function cancelDrag(){
+  if(!drag)return;
+  const d=drag;drag=null;
+  d.ghost?.remove();d.zone?.remove();
+  d.source.classList.remove('drag-source');
+  d.source.closest('.board-core')?.classList.remove('is-dragging');
+  document.querySelectorAll('.drag-target,.drag-over').forEach(el=>el.classList.remove('drag-target','drag-over'));
+  try{if(d.source.hasPointerCapture(d.id))d.source.releasePointerCapture(d.id);}catch{}
+}
+function dropTarget(x,y,d){
+  const el=document.elementFromPoint(x,y);
+  const point=el?.closest('[data-point]');
+  const off=el?.closest('[data-drop-off]');
+  const to=off?-1:point?Number(point.dataset.point):null;
+  const moves=to===null?[]:room?.legal.filter(m=>m.from===d.from&&m.to===to)||[];
+  return {el:moves.length?(off||point):null,moves};
+}
+document.addEventListener('pointerdown',e=>{
+  suppressClick=false;
+  if(!gesturePrefs.drag||busy||drag||!room||!e.isPrimary||e.button!==0)return;
+  const source=e.target.closest('[data-point]');
+  if(!source)return;
+  const from=Number(source.dataset.point);
+  if(!room.legal.some(m=>m.from===from))return;
+  const piece=source.querySelector('.piece:last-child');
+  if(!piece)return;
+  drag={id:e.pointerId,source,piece,from,x:e.clientX,y:e.clientY,ghost:null,zone:null};
+  try{source.setPointerCapture(e.pointerId);}catch{}
+});
+document.addEventListener('pointermove',e=>{
+  const d=drag;
+  if(!d||d.id!==e.pointerId)return;
+  if(!d.ghost){
+    if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;
+    const rect=d.piece.getBoundingClientRect();
+    d.size=rect.width;
+    d.ghost=d.piece.cloneNode(true);
+    boardSound('pick');
+    d.ghost.textContent='';
+    d.ghost.classList.add('drag-ghost');
+    d.ghost.style.width=d.size+'px';
+    document.body.appendChild(d.ghost);
+    d.source.classList.add('drag-source');
+    d.source.closest('.board-core')?.classList.add('is-dragging');
+    if(gesturePrefs.highlight){
+      for(const m of room.legal.filter(m=>m.from===d.from)){
+        if(m.to>=0)document.querySelector(`[data-point="${m.to}"]`)?.classList.add('drag-target');
+      }
+    }
+    if(room.legal.some(m=>m.from===d.from&&m.to===-1)){
+      d.zone=document.createElement('div');d.zone.className='drag-off-zone';
+      d.zone.dataset.dropOff='';d.zone.textContent='Снять шашку с доски';
+      document.body.appendChild(d.zone);
+    }
+  }
+  e.preventDefault();
+  d.ghost.style.left=(e.clientX-d.size/2)+'px';
+  d.ghost.style.top=(e.clientY-d.size/2)+'px';
+  document.querySelectorAll('.drag-over').forEach(el=>el.classList.remove('drag-over'));
+  dropTarget(e.clientX,e.clientY,d).el?.classList.add('drag-over');
+},{passive:false});
+document.addEventListener('pointerup',e=>{
+  const d=drag;
+  if(!d||d.id!==e.pointerId)return;
+  if(!d.ghost){cancelDrag();return;}
+  e.preventDefault();suppressClick=true;
+  const target=dropTarget(e.clientX,e.clientY,d);
+  if(!target.moves.length)boardSound('return');
+  const rect=(target.el||d.piece).getBoundingClientRect();
+  const ghost=d.ghost;d.ghost=null;
+  const from=ghost.getBoundingClientRect();
+  cancelDrag();
+  const dx=rect.left+rect.width/2-(from.left+from.width/2);
+  const dy=rect.top+rect.height/2-(from.top+from.height/2);
+  if(ghost.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const animation=ghost.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px)`}],
+      {duration:150,easing:'ease-out',fill:'forwards'});
+    animation.onfinish=()=>ghost.remove();
+    animation.oncancel=()=>ghost.remove();
+    setTimeout(()=>ghost.remove(),250);
+  }else ghost.remove();
+  if(target.moves.length===1)sendMove(target.moves[0]);
+  else if(target.moves.length>1){
+    // При снятии одной шашки могут подходить разные кости.
+    pick=d.from;render();
+    openDialog(`<h2>Выбери кость</h2><div class="game-actions">${target.moves.map(m=>press('dragOff','Кость '+m.die,'primary',`data-die="${m.die}"`)).join('')}</div>${press('close','Отмена')}`);
+  }
+});
+document.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)cancelDrag();});
+document.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)cancelDrag();});
+document.addEventListener('click',e=>{
+  if(suppressClick){suppressClick=false;e.preventDefault();e.stopImmediatePropagation();}
+},true);
+$('rules').onclick=()=>openDialog(`<h2>Как играть</h2><p>Побеждает тот, кто первым проведёт 15 шашек по кругу в свой дом и снимет их с доски.</p><ul><li>Оба игрока идут в одну сторону. Вставать на чужую шашку нельзя: в длинных нардах шашки не бьют.</li><li>За ход с головы снимают одну шашку. Исключение: на первом броске второго игрока при дубле 3–3, 4–4 или 6–6 можно снять две.</li><li>Дубль даёт четыре шага. Надо использовать максимум костей, а когда возможна только одна из двух — старшую, если она играется.</li><li>Нельзя отрезать все 15 шашек соперника рядом из шести занятых пунктов.</li><li>Когда все оставшиеся шашки в доме (пункты 1–6), их можно снимать. Если кость больше самого дальнего занятого пункта, можно снять шашку оттуда.</li></ul>${press('close','Понятно','primary')}`);
+$('home').onclick=e=>{e.preventDefault();if(busy)return;active=false;room=null;pick=null;clearTimeout(timer);render();};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action],[data-point]');if(!el||el.disabled)return;
+  if(el.dataset.point!==undefined){
+    if(busy||!room)return;
+    const pos=Number(el.dataset.point), m=room.legal.find(m=>m.from===pick&&m.to===pos);
+    if(m)sendMove(m);else if(room.legal.some(m=>m.from===pos)){pick=pos===pick?null:pos;boardSound('pick');render();}
+    return;
+  }
+  const a=el.dataset.action;
+  if(a==='invite')share();else if(a==='copy')copy(room.id,'Код скопирован');else if(a==='close')$('dialog').close();
+  else if(a==='resignAsk')openDialog(`<h2>Сдаться?</h2><p>Соперник выиграет эту партию.</p><div class="game-actions">${press('close','Продолжить')}${press('resign','Сдаться','primary')}</div>`);
+  else if(a==='resign'){$('dialog').close();perform(a);}
+  else if(a==='dragOff'){
+    const m=room?.legal.find(m=>m.from===pick&&m.to===-1&&m.die===Number(el.dataset.die));
+    $('dialog').close();if(m)sendMove(m);
+  }
+  else if(a==='resume')perform('join',{id:storage.get()});
+  else if(a==='off'){const m=room.legal.find(m=>m.from===pick&&m.to===-1&&m.die===Number(el.dataset.die));if(m)sendMove(m);}
+  else perform(a);
+});
+$('app').addEventListener('submit',e=>{
+  if(e.target.id!=='joinForm')return;
+  e.preventDefault();const id=codeOf($('joinInput').value);
+  if(id)perform('join',{id});else toast('Вставь код или ссылку на стол.');
+});
+document.addEventListener('visibilitychange',()=>schedule());
+if(demo){$('previewLabel').hidden=false;$('previewName').textContent='Игрок '+demoPlayer;}
+render();
+if(tg?.initData){tg.ready();tg.expand();try{tg.setHeaderColor('#14251f');tg.setBackgroundColor('#14251f');}catch{}}
+const initial='';
+if(initial)perform('join',{id:initial});
+
+
+async function switchPlayer(){
+  if(busy)return;
+  const id=room?.id;
+  demoPlayer=demoPlayer==='1'?'2':'1';
+  $('previewName').textContent='Игрок '+demoPlayer;
+  active=false;room=null;pick=null;render();
+  if(id)await perform('join',{id});
+}
+$('switchPlayer').onclick=()=>void switchPlayer();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "long-nardy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test", "preview": "node preview.js" },
+  "devDependencies": { "@tgcloud/cli": "0.3.0" }
+}
