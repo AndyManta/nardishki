@@ -16,7 +16,7 @@ export function makeGameApi(store, {rand=Math.random, now=Date.now}={}) {
   const view=(r,seat,since)=>r.rev===since ? {same:true, id:r.id, rev:r.rev} : {
     id:r.id, rev:r.rev, seat, names:r.players.map(p=>p.name), game:r.game,
     legal:r.game?.turn===seat ? legal(r.game):[], rematch:r.rematch,
-    round:r.round, score:r.score,
+    round:r.round, score:r.score, history:r.history||[],
   };
   const bad=(error,message)=>({error,message});
   return async (input,user)=> {
@@ -64,7 +64,12 @@ export function makeGameApi(store, {rand=Math.random, now=Date.now}={}) {
           if (game.phase==='won' && r.game.phase!=='won') score[game.winner]++;
         }
       }
-      const next={...r,game,players,rematch,score,round,rev:r.rev+1,updated:now()};
+      const updated=now();
+      const event={action,seat,round,at:updated};
+      if(action==='move')Object.assign(event,{from:input.from,to:input.to,die:input.die});
+      if(action==='roll'||action==='join'||(action==='rematch'&&round!==r.round))event.dice=game?.shown;
+      const history=[...(r.history||[]),event].slice(-2000);
+      const next={...r,game,players,rematch,score,round,rev:r.rev+1,updated,history};
       if (await store.update(next,r.rev)) return view(next,seat);
     }
     return bad('BUSY','Стол обновляется. Попробуй ещё раз.');

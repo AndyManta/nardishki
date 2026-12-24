@@ -2,3 +2,4 @@ node_modules/
 .tgcloud/
 .env
 *.sqlite*
+/var/

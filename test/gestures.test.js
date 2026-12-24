@@ -8,7 +8,7 @@ function harness() {
   function element() {
     const classes=new Set();
     return {
-      dataset:{},style:{},textContent:'',innerHTML:'',
+      dataset:{},style:{setProperty(name,value){this[name]=value;}},textContent:'',innerHTML:'',
       classList:{
         add:(...xs)=>xs.forEach(x=>classes.add(x)),
         remove:(...xs)=>xs.forEach(x=>classes.delete(x)),

@@ -42,3 +42,11 @@
 @media (prefers-reduced-motion: reduce) {
   .piece.drag-ghost { box-shadow: none; }
 }
+.board { background: linear-gradient(120deg,var(--board-frame),#382820 70%,var(--board-frame)); }
+.board-core { background: radial-gradient(ellipse at center,var(--board-light),var(--board-shade)); }
+.point::before { background: var(--point-a); }
+.point.alt::before { background: var(--point-b); }
+.history-list { max-height: 55dvh; overflow: auto; padding-left: 24px; }
+.history-list li { padding: 6px 0; border-bottom: 1px solid var(--edge); }
+.history-list small { opacity: .8; }
+.settings-list select { max-width: 65%; padding: 8px; border-radius: 8px; background: var(--panel); color: var(--cream); }

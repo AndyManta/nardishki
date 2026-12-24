@@ -65,7 +65,7 @@ function gameHTML() {
   else if(g.phase==='roll'){title='Твой ход';help='Брось кости, чтобы начать.';buttons=press('roll','⚄ Бросить кости','primary');}
   else if(g.phase==='confirm'){title=g.passed===me?'Нет доступных ходов':'Ход сделан';help='Передай ход сопернику.';buttons=press('finish','Передать ход','primary');}
   else {title='Твой ход';help=pick===null?'Выбери подсвеченную шашку.':'Выбери подсвеченный пункт или сними шашку с доски.';buttons=off.map(m=>press('off','Снять шашку · '+m.die,'primary',`data-die="${m.die}"`)).join('');}
-  return `<section><div class="status-row"><b>Партия ${room.round}</b><span>Счёт ${room.score[me]} : ${room.score[1-me]}</span></div>${playerHTML(1-me)}${displayBoard(g.board,me,false,room.legal,g.last)}${playerHTML(me)}<div class="controls ${won?'winner':''}"><div class="controls-top"><div><div class="controls-title">${title}</div><p>${help}</p></div>${g.phase==='roll'||won?'':diceHTML(g)}</div>${buttons?`<div class="game-actions">${buttons}</div>`:''}</div><div class="game-below">${press('invite','Приглашение','text')}${won?'':press('resignAsk','Сдаться','text')}</div></section>`;
+  return `<section><div class="status-row"><b>Партия ${room.round}</b><span>Счёт ${room.score[me]} : ${room.score[1-me]}</span></div>${playerHTML(1-me)}${displayBoard(g.board,me,false,room.legal,g.last)}${playerHTML(me)}<div class="controls ${won?'winner':''}"><div class="controls-top"><div><div class="controls-title">${title}</div><p>${help}</p></div>${g.phase==='roll'||won?'':diceHTML(g)}</div>${buttons?`<div class="game-actions">${buttons}</div>`:''}</div><div class="game-below">${press('invite','Приглашение','text')}</div></section>`;
 }
 function render(){cancelDrag();$('app').innerHTML=active&&room?(room.game?gameHTML():invitation()):lobby();}
 function receive(data){
@@ -99,7 +99,7 @@ async function perform(action, extra={}){
     const data=await api(action, {id:room?.id,rev:room?.rev,...extra});
     if(action==='create'||action==='join')active=true;
     failures=0;receive(data);
-    try{tg?.HapticFeedback?.selectionChanged();}catch{}
+    if(prefs.haptics)try{tg?.HapticFeedback?.selectionChanged();}catch{}
   }catch(e){toast(errorText(e));}
   finally{busy=false;schedule();}
 }
@@ -131,18 +131,55 @@ function saveGesturePrefs(){
   document.body.classList.toggle('drag-enabled',gesturePrefs.drag);
 }
 document.body.classList.toggle('drag-enabled',gesturePrefs.drag);
+const themes=[
+  ['Классический',['#f4d5a9','#c99e70','#a16748','#4b6b56','#80513c']],
+  ['Орех',['#dfbb87','#ad8056','#75452e','#526c4d','#573522']],
+  ['Клён',['#fff0cc','#e1bb86','#b47c47','#8b583c','#a46c40']],
+  ['Морская волна',['#c5e6dc','#80b2a9','#337b79','#28616a','#245559']],
+  ['Полночь',['#727e9e','#444e70','#323956','#866d9b','#282f49']],
+  ['Рубин',['#f1c4ae','#c18b83','#9b414c','#69444d','#632d39']],
+  ['Изумруд',['#c9dfac','#88ae82','#35744d','#185744','#24533d']],
+  ['Песок',['#f5e7ba','#d3b878','#b18d43','#82714c','#8c6836']],
+  ['Аметист',['#dfd0eb','#aa98c6','#76559d','#544478','#50346e']],
+  ['Графит',['#c6c8ca','#92979d','#5e646c','#414750','#363b42']]
+];
+const prefs=(()=>{
+  try{const p=JSON.parse(localStorage.getItem('nardi-display')||'{}');return {haptics:p.haptics!==false,theme:Number.isInteger(p.theme)&&themes[p.theme]?p.theme:0};}
+  catch{return {haptics:true,theme:0};}
+})();
+function applyDisplay(){
+  const [light,shade,a,b,frame]=themes[prefs.theme][1];
+  for(const [key,value] of Object.entries({'--board-light':light,'--board-shade':shade,'--point-a':a,'--point-b':b,'--board-frame':frame}))document.body.style.setProperty(key,value);
+  try{localStorage.setItem('nardi-display',JSON.stringify(prefs));}catch{}
+}
+applyDisplay();
+$('history').onclick=()=>{
+  const events=room?.history||[];
+  const labels={join:'Присоединился',roll:'Бросил кости',move:'Передвинул шашку',finish:'Передал ход',resign:'Сдался',rematch:'Предложил реванш'};
+  const items=events.slice().reverse().map(e=>{
+    const point=p=>24-((p-e.seat*12+24)%24);
+    const detail=e.action==='move'?` · пункт ${point(e.from)} → ${e.to<0?'снятие':point(e.to)} · кость ${e.die}`:e.dice?` · ${e.dice.join(' / ')}`:'';
+    const time=new Date(e.at).toLocaleString('ru-RU');
+    return `<li><small>${escape(time)} · Партия ${escape(e.round)}</small><br>${escape(room.names[e.seat]||'Игрок')} · ${escape(labels[e.action]||e.action)}${escape(detail)}</li>`;
+  }).join('');
+  openDialog(`<h2>Журнал партии</h2>${items?`<ol class="history-list">${items}</ol>`:'<p>Записанных действий пока нет.</p>'}<p>Хранятся последние 2000 действий стола.</p>${press('close','Закрыть','primary')}`);
+};
 document.addEventListener('pointerdown',unlockSound,{capture:true,passive:true});
 document.addEventListener('keydown',unlockSound,{capture:true});
 $('settings').onclick=()=>{
   openDialog(`<h2>Настройки</h2><div class="settings-list">
     <label><input type="checkbox" id="dragPref" ${gesturePrefs.drag?'checked':''}> Перетаскивание шашек</label>
     <label><input type="checkbox" id="highlightPref" ${gesturePrefs.highlight?'checked':''}> Подсветка целей при перетаскивании</label>
+    <label><input type="checkbox" id="hapticPref" ${prefs.haptics?'checked':''}> Тактильный отклик</label>
+    <label>Тема доски <select id="themePref">${themes.map(([name],i)=>`<option value="${i}" ${i===prefs.theme?'selected':''}>${name}</option>`).join('')}</select></label>
     <p>Нажатия на шашку и пункт доступны всегда.</p>
     <label><input type="checkbox" id="soundPref" ${soundPrefs.enabled?'checked':''}> Звуки игры</label>
     <label class="volume-label" for="volumePref">Громкость <span id="volumeValue">${Math.round(soundPrefs.volume*100)}%</span></label>
     <input type="range" id="volumePref" min="0" max="100" value="${Math.round(soundPrefs.volume*100)}">
     <button type="button" class="btn ghost" id="soundPreview" ${soundPrefs.enabled?'':'disabled'}>Прослушать</button>
-    </div>${press('close','Готово','primary')}`);
+    </div>${room?.game&&room.game.phase!=='won'?press('resignAsk','Сдаться','ghost'):''}${press('close','Готово','primary')}`);
+  $('hapticPref').onchange=e=>{prefs.haptics=e.target.checked;applyDisplay();};
+  $('themePref').onchange=e=>{prefs.theme=Number(e.target.value);applyDisplay();};
   $('dragPref').onchange=e=>{gesturePrefs.drag=e.target.checked;saveGesturePrefs();};
   $('highlightPref').onchange=e=>{gesturePrefs.highlight=e.target.checked;saveGesturePrefs();};
   $('soundPref').onchange=e=>{

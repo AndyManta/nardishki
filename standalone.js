@@ -2,6 +2,9 @@ import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { mkdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { makeGameApi } from './tgcloud/lib/rooms.js';
 
 const token=process.env.BOT_TOKEN;
@@ -22,7 +25,9 @@ function telegramUser(raw){
   try{const user=JSON.parse(entries.get('user'));return Number.isSafeInteger(user?.id)&&user.id>0?user:null;}catch{return null;}
 }
 
-const db=new DatabaseSync(process.env.DB_PATH||'nardy.sqlite');
+const dbPath=process.env.DB_PATH||fileURLToPath(new URL('./var/data/nardy.sqlite',import.meta.url));
+if(dbPath!==':memory:')mkdirSync(dirname(resolve(dbPath)),{recursive:true});
+const db=new DatabaseSync(dbPath);
 db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS rooms (id TEXT PRIMARY KEY, owner TEXT NOT NULL, created INTEGER NOT NULL, updated INTEGER NOT NULL, rev INTEGER NOT NULL, data TEXT NOT NULL); CREATE INDEX IF NOT EXISTS rooms_owner ON rooms(owner,created)');
 const lookup=db.prepare('SELECT data FROM rooms WHERE id=?'), insert=db.prepare('INSERT OR IGNORE INTO rooms VALUES (?,?,?,?,?,?)'), save=db.prepare('UPDATE rooms SET rev=?, updated=?, data=? WHERE id=? AND rev=?'), recent=db.prepare('SELECT count(*) AS n FROM rooms WHERE owner=? AND created>=?');
 const api=makeGameApi({
@@ -46,7 +51,7 @@ const server=createServer(async(req,res)=>{
       const user=telegramUser(data?.initData);
       if(!user)return response(res,401,{message:'Закрой игру и снова открой её внутри Telegram.'});
       response(res,200,await api(data.input,user));
-    }catch(e){console.error(e.name);if(!res.headersSent)response(res,500,{message:'Сервер временно недоступен.'});}return;
+    }catch(e){logEvent('request_error',{error:e?.name||'Error'},true);if(!res.headersSent)response(res,500,{message:'Сервер временно недоступен.'});}return;
   }
   if(req.method!=='GET'||!Object.hasOwn(assets,path)){res.writeHead(404).end();return;}
   try{
@@ -54,6 +59,24 @@ const server=createServer(async(req,res)=>{
     let payload=await readFile(new URL('./web/'+file,import.meta.url));
     if(file==='config.js')payload=payload.toString().replace('standalone = false','standalone = true');
     res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-cache'}).end(payload);
-  }catch{res.writeHead(500).end();}
+  }catch(e){logEvent('asset_error',{error:e?.name||'Error'},true);res.writeHead(500).end();}
 });
-server.listen(Number(process.env.PORT||8080),'0.0.0.0');
+function logEvent(event,details={},error=false){
+  (error?console.error:console.log)(JSON.stringify({time:new Date().toISOString(),event,...details}));
+}
+server.on('error',e=>{
+  logEvent('server_error',{code:e.code||e.name},true);
+  db.close();process.exitCode=1;
+});
+let stopping=false;
+function stopServer(signal){
+  if(stopping)return;
+  stopping=true;logEvent('server_stopping',{signal});
+  server.close(()=>{db.close();logEvent('server_stopped');if(process.connected)process.disconnect();});
+}
+process.on('SIGINT',()=>stopServer('SIGINT'));
+process.on('SIGTERM',()=>stopServer('SIGTERM'));
+process.on('message',message=>{if(message==='shutdown')stopServer('IPC');});
+server.listen(Number(process.env.PORT||8080),'0.0.0.0',()=>{
+  logEvent('server_started',{port:server.address().port});
+});
